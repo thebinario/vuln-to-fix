@@ -2,11 +2,11 @@
 import { useState } from 'react';
 const sections = ['Overview','Projects','Security Assessments','Findings','Code Analysis','Access Control','Injection','Authentication','API Security','Reports','Settings'];
 const levels = [
- ['01','Direct object reference','Read access is not scoped to the authenticated owner.','GET /api/labs/access-control/level-1/documents/:id'],
- ['02','Untrusted authorization identity','A request parameter is used as the resource owner.','GET /api/labs/access-control/level-2/documents/:id?ownerId='],
- ['03','Missing ownership on update','An authenticated user can update another user’s document.','PATCH /api/labs/access-control/level-3/documents/:id'],
- ['04','Broken object relationship','The document is not constrained to the requested project.','GET /api/labs/access-control/level-4/projects/:projectId/documents/:documentId'],
- ['05','Tenant isolation failure','Tenant scope is accepted from the URL, not trusted identity.','GET /api/labs/access-control/level-5/tenants/:tenantId/documents/:id']
+ ['01','Personal document details','Review how the workspace serves a document requested by its identifier.','GET /api/labs/access-control/level-1/documents/:id'],
+ ['02','Document search filters','Review how search filters interact with the signed-in user context.','GET /api/labs/access-control/level-2/documents/:id?ownerId='],
+ ['03','Document editor','Review the authorization and validation behavior of document updates.','PATCH /api/labs/access-control/level-3/documents/:id'],
+ ['04','Project document viewer','Review how a document is resolved within its project context.','GET /api/labs/access-control/level-4/projects/:projectId/documents/:documentId'],
+ ['05','Customer workspace documents','Review how document access is scoped across customer workspaces.','GET /api/labs/access-control/level-5/tenants/:tenantId/documents/:id']
 ];
 export default function Home() {
  const [active,setActive]=useState('Overview'); const [email,setEmail]=useState('alice@northwind.test'); const [password,setPassword]=useState('password'); const [token,setToken]=useState(''); const [status,setStatus]=useState('');
@@ -16,7 +16,7 @@ export default function Home() {
  <section className="main-panel"><header className="topbar"><div><span className="eyebrow">SECURITY OPERATIONS / WORKSPACE</span><h1>{active}</h1></div><div className="top-actions"><span className="env-pill">● LOCAL ENVIRONMENT</span><div className="avatar">A</div></div></header><div className="content">
  <section className="welcome"><div><span className="eyebrow">ASSESSMENT PROGRAM · 2026</span><h2>Security Code Review</h2><p>Investigate application behavior, validate security findings, and verify root-cause remediation.</p></div><div className="welcome-art"><div className="ring ring-one"/><div className="ring ring-two"/><span>V/F</span></div></section>
  <div className="stats"><article><span>ACTIVE TRACKS</span><strong>01</strong><small>Access control</small></article><article><span>REVIEW LEVELS</span><strong>05</strong><small>Progressive scenarios</small></article><article><span>API STATUS</span><strong className="online">● READY</strong><small>Local service</small></article></div>
- <section className="section-heading"><div><span className="eyebrow">LEARNING TRACK</span><h3>Access Control Assessment</h3></div><span className="muted">5 progressive cases</span></section>
- <div className="level-list">{levels.map(([n,title,desc,route])=><article className="level-card" key={n}><div className="level-number">{n}</div><div className="level-copy"><h4>{title}</h4><p>{desc}</p><code>{route}</code></div><span className="level-state">READY FOR REVIEW</span></article>)}</div>
+ <section className="section-heading"><div><span className="eyebrow">LEARNING TRACK</span><h3>Access Control Assessment</h3></div><span className="muted">5 application scenarios</span></section>
+ <div className="level-list">{levels.map(([n,title,desc,route])=><article className="level-card" key={n}><div className="level-number">{n}</div><div className="level-copy"><h4>{title}</h4><p>{desc}</p><code>{route}</code></div><span className="level-state">AVAILABLE</span></article>)}</div>
  <section className="section-heading"><div><span className="eyebrow">LAB ACCESS</span><h3>Authenticate a test identity</h3></div></section><div className="auth-panel"><div className="form-grid"><label>Email<input value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)}/></label></div><button className="primary" onClick={login}>Authenticate</button><p className="helper">Seed account: alice@northwind.test · password: password</p>{status&&<p className="status-message">{status}</p>}{token&&<details><summary>View lab access token</summary><code className="token">{token}</code></details>}</div><footer>VULN TO FIX <span>SECURITY REVIEW LAB · LOCAL ONLY</span></footer></div></section></main>;
 }
