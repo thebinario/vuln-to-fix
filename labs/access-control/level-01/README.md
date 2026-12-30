@@ -1,10 +1,10 @@
-# Access Control / Level 01 — Direct object reference
+# Case 01 — Personal document details
 
 ## Scenario
 A team workspace stores private documents. An authenticated employee can open a document by its numeric ID.
 
 ## Your assignment
-Review the implementation before attempting exploitation. Determine whether the authenticated principal is bound to the requested document.
+Review the implementation from a cold start. Determine whether the observed behavior matches the access rules expected in a multi-user workspace. Do not assume that authentication alone grants access to every record.
 
 ## Scope
 - API route: `GET /api/labs/access-control/level-1/documents/:id`
