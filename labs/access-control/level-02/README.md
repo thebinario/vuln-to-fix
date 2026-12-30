@@ -1,10 +1,10 @@
-# Access Control / Level 02 — Caller-controlled identity
+# Case 02 — Document search filters
 
 ## Scenario
 A document listing endpoint supports an owner filter for the workspace's administrative search experience.
 
 ## Your assignment
-Determine whether the owner filter is a search preference or an authorization boundary. Trace the identity from the verified token and compare it with request-controlled values.
+Review how the filter interacts with the authenticated identity and any role-based access rules. Determine which values are trusted and where the access policy is enforced.
 
 ## Scope
 - API route: `GET /api/labs/access-control/level-2/documents/:id?ownerId=`
