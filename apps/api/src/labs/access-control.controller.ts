@@ -19,14 +19,14 @@ export class JwtLabGuard implements CanActivate {
 export class AccessControlController {
   constructor(private readonly db: DatabaseService) {}
 
-  // LEVEL 01: Missing owner scope on read.
+  // LEVEL 01: Document detail handler.
   @Get('level-1/documents/:id')
   async level1(@Param('id') id: string) {
     const result = await this.db.query('SELECT id,title,body,owner_id AS "ownerId" FROM documents WHERE id=$1',[id]);
     return result.rows[0] || null;
   }
 
-  // LEVEL 02: A caller-controlled query parameter is treated as the owner identity.
+  // LEVEL 02: Document search handler with an owner filter.
   @Get('level-2/documents/:id')
   async level2(@Param('id') id: string, @Req() req: AuthRequest) {
     const ownerId = req.query.ownerId || req.principal.sub;
@@ -34,7 +34,7 @@ export class AccessControlController {
     return result.rows[0] || null;
   }
 
-  // LEVEL 03: Authenticated update is not scoped to the caller's owned resources.
+  // LEVEL 03: Document update handler.
   @Patch('level-3/documents/:id')
   async level3(@Param('id') id: string, @Body() body: {title?:string;body?:string}) {
     const result = await this.db.query(
@@ -44,14 +44,14 @@ export class AccessControlController {
     return result.rows[0] || null;
   }
 
-  // LEVEL 04: The document is not constrained to the project in the route.
+  // LEVEL 04: Project document detail handler.
   @Get('level-4/projects/:projectId/documents/:documentId')
   async level4(@Param('projectId') projectId: string, @Param('documentId') documentId: string) {
     const result = await this.db.query('SELECT id,project_id AS "projectId",title,body FROM documents WHERE id=$1',[documentId]);
     return result.rows[0] || null;
   }
 
-  // LEVEL 05: Tenant scope is accepted from the URL, not the verified principal.
+  // LEVEL 05: Tenant document detail handler.
   @Get('level-5/tenants/:tenantId/documents/:id')
   async level5(@Param('tenantId') tenantId: string, @Param('id') id: string) {
     const result = await this.db.query('SELECT id,tenant_id AS "tenantId",title,body FROM documents WHERE id=$1 AND tenant_id=$2',[id,tenantId]);
