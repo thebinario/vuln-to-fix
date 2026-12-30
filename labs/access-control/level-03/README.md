@@ -1,10 +1,10 @@
-# Access Control / Level 03 — Missing ownership on update
+# Case 03 — Document editor
 
 ## Scenario
 Employees can edit the title and body of documents through an authenticated API.
 
 ## Your assignment
-Review the update path. Confirm whether authorization is enforced before the write and whether the database mutation is scoped to the caller's permitted resources.
+Review the document update flow, including the request contract, route-level controls, service behavior, and persistence operation. Determine whether it matches the expected workspace policy.
 
 ## Scope
 - API route: `PATCH /api/labs/access-control/level-3/documents/:id`
