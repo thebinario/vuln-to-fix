@@ -1,10 +1,10 @@
-# Access Control / Level 05 — Tenant isolation
+# Case 05 — Customer workspace documents
 
 ## Scenario
 The platform serves multiple customer tenants. A route includes a tenant identifier and a document identifier.
 
 ## Your assignment
-Determine whether tenant scope is derived from the authenticated principal or trusted from the request. Inspect the token claims, route, query, and any tenant membership controls.
+Review the document access flow in a multi-customer workspace. Determine how the application establishes the active customer context and applies it to the requested record.
 
 ## Scope
 - API route: `GET /api/labs/access-control/level-5/tenants/:tenantId/documents/:id`
